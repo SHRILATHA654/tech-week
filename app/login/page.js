@@ -2,12 +2,15 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
+
+  const router = useRouter();
 
   function handleLogin(e) {
     e.preventDefault();
@@ -17,7 +20,7 @@ export default function LoginPage() {
       return;
     }
 
-    setMessage("Login UI is working! Authentication is not connected yet.");
+    router.push("/checker-options");
   }
 
   return (
@@ -92,7 +95,7 @@ export default function LoginPage() {
 
           <div className="mt-6 text-center">
             <Link
-              href="/"
+              href="/message-checker"
               className="text-sm text-cyan-400 hover:underline"
             >
               Back to Home
