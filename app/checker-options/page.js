@@ -1,0 +1,81 @@
+
+"use client";
+
+import Link from "next/link";
+
+export default function CheckerOptions() {
+  return (
+    <main className="min-h-screen bg-slate-950 flex items-center justify-center px-6 py-12 text-white">
+
+      <div className="w-full max-w-3xl">
+
+        <div className="text-center mb-12">
+          <h1 className="text-4xl font-bold text-cyan-400">
+            CyberNova
+          </h1>
+
+          <p className="mt-3 text-slate-400">
+            Your protection against online scams
+          </p>
+
+          <h2 className="text-2xl font-bold mt-10">
+            Choose Your Checker
+          </h2>
+
+          <p className="text-slate-400 mt-2">
+            What would you like to check today?
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <Link
+            href="/message-checker"
+            className="rounded-2xl border border-slate-700 bg-slate-900 p-8 text-center hover:border-cyan-400 hover:bg-slate-800 transition"
+          >
+            <div className="text-5xl mb-5">💬</div>
+
+            <h3 className="text-2xl font-bold text-cyan-400">
+              Message Checker
+            </h3>
+
+            <p className="text-slate-400 mt-4">
+              Check SMS, WhatsApp messages and emails
+              for suspicious words and scam signs.
+            </p>
+
+            <div className="mt-6 rounded-lg bg-cyan-500 py-3 font-bold text-slate-950">
+              Check Message
+            </div>
+          </Link>
+
+          <Link
+            href="/url-checker"
+            className="rounded-2xl border border-slate-700 bg-slate-900 p-8 text-center hover:border-cyan-400 hover:bg-slate-800 transition"
+          >
+            <div className="text-5xl mb-5">🔗</div>
+
+            <h3 className="text-2xl font-bold text-cyan-400">
+              URL Checker
+            </h3>
+
+            <p className="text-slate-400 mt-4">
+              Check website links for suspicious
+              URLs and possible phishing signs.
+            </p>
+
+            <div className="mt-6 rounded-lg bg-cyan-500 py-3 font-bold text-slate-950">
+              Check URL
+            </div>
+          </Link>
+
+        </div>
+
+        <p className="text-center text-slate-500 text-sm mt-10">
+          © 2026 CyberNova. Stay Safe Online.
+        </p>
+
+      </div>
+    </main>
+  );
+}
