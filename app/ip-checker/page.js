@@ -68,17 +68,47 @@ export default function IPChecker() {
     <ProtectedRoute>
       <main className="min-h-screen bg-slate-950 text-white">
 
-        <nav className="flex justify-between items-center px-6 py-5 border-b border-slate-800">
-          <h1 className="text-xl font-bold">
+        {/* Navigation Bar */}
+        <nav className="flex flex-wrap justify-between items-center gap-4 px-6 py-5 border-b border-slate-800">
+
+          <h1
+            onClick={() => router.push("/")}
+            className="text-xl font-bold cursor-pointer"
+          >
             🛡️ CyberNova
           </h1>
 
-          <button
-            onClick={handleLogout}
-            className="rounded-lg border border-red-500 px-4 py-2 text-red-400 hover:bg-red-500 hover:text-white"
-          >
-            Logout
-          </button>
+          <div className="flex flex-wrap items-center gap-4">
+
+            <button
+              onClick={() => router.push("/")}
+              className="text-slate-300 hover:text-cyan-400"
+            >
+              Home
+            </button>
+
+            <button
+              onClick={() => router.push("/ip-checker")}
+              className="text-cyan-400 font-semibold"
+            >
+              IP Checker
+            </button>
+
+            <button
+              onClick={() => router.push("/history")}
+              className="text-slate-300 hover:text-cyan-400"
+            >
+              History
+            </button>
+
+            <button
+              onClick={handleLogout}
+              className="rounded-lg border border-red-500 px-4 py-2 text-red-400 hover:bg-red-500 hover:text-white"
+            >
+              Logout
+            </button>
+
+          </div>
         </nav>
 
         <p className="text-center text-slate-400 text-sm mt-4">
@@ -88,6 +118,7 @@ export default function IPChecker() {
         <section className="max-w-3xl mx-auto px-5 py-12">
 
           <div className="text-center mb-10">
+
             <span className="text-cyan-400 text-sm font-semibold">
               PUBLIC REST API INTEGRATION
             </span>
@@ -100,6 +131,7 @@ export default function IPChecker() {
               Retrieve approximate location and network
               information using an external API.
             </p>
+
           </div>
 
           <div className="bg-slate-900 border border-slate-700 rounded-2xl p-6">
@@ -117,6 +149,7 @@ export default function IPChecker() {
             />
 
             <div className="flex gap-3 mt-5">
+
               <button
                 onClick={checkIP}
                 disabled={loading}
@@ -131,6 +164,7 @@ export default function IPChecker() {
               >
                 Clear
               </button>
+
             </div>
 
             {loading && (
@@ -141,10 +175,15 @@ export default function IPChecker() {
 
             {error && (
               <div className="mt-6 bg-red-950 border border-red-500 rounded-lg p-4">
+
                 <h3 className="font-bold text-red-400">
                   API Error
                 </h3>
-                <p className="text-red-200 mt-2">{error}</p>
+
+                <p className="text-red-200 mt-2">
+                  {error}
+                </p>
+
               </div>
             )}
 
@@ -169,17 +208,22 @@ export default function IPChecker() {
                     ["Latitude", data.latitude],
                     ["Longitude", data.longitude]
                   ].map(([label, value]) => (
+
                     <div
                       key={label}
                       className="bg-slate-800 rounded-lg p-4"
                     >
+
                       <p className="text-sm text-slate-400">
                         {label}
                       </p>
+
                       <p className="font-semibold mt-1 break-words">
                         {value ?? "Not available"}
                       </p>
+
                     </div>
+
                   ))}
 
                 </div>
@@ -199,6 +243,7 @@ export default function IPChecker() {
           </p>
 
         </section>
+
       </main>
     </ProtectedRoute>
   );

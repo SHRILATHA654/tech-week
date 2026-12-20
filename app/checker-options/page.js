@@ -57,37 +57,87 @@ export default function CheckerOptions() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
+            {/* Message Checker */}
             <Link
               href="/message-checker"
               className="rounded-2xl border border-slate-700 bg-slate-900 p-8 text-center hover:border-cyan-400 hover:bg-slate-800 transition"
             >
               <div className="text-5xl mb-5">💬</div>
+
               <h3 className="text-2xl font-bold text-cyan-400">
                 Message Checker
               </h3>
+
               <p className="text-slate-400 mt-4">
                 Check SMS, WhatsApp messages and emails
                 for suspicious words and scam signs.
               </p>
+
               <div className="mt-6 rounded-lg bg-cyan-500 py-3 font-bold text-slate-950">
                 Check Message
               </div>
             </Link>
 
+            {/* URL Checker */}
             <Link
               href="/url-checker"
               className="rounded-2xl border border-slate-700 bg-slate-900 p-8 text-center hover:border-cyan-400 hover:bg-slate-800 transition"
             >
               <div className="text-5xl mb-5">🔗</div>
+
               <h3 className="text-2xl font-bold text-cyan-400">
                 URL Checker
               </h3>
+
               <p className="text-slate-400 mt-4">
                 Check website links for suspicious
                 URLs and possible phishing signs.
               </p>
+
               <div className="mt-6 rounded-lg bg-cyan-500 py-3 font-bold text-slate-950">
                 Check URL
+              </div>
+            </Link>
+
+            {/* IP Address Checker */}
+            <Link
+              href="/ip-checker"
+              className="rounded-2xl border border-slate-700 bg-slate-900 p-8 text-center hover:border-cyan-400 hover:bg-slate-800 transition"
+            >
+              <div className="text-5xl mb-5">🌐</div>
+
+              <h3 className="text-2xl font-bold text-cyan-400">
+                IP Address Checker
+              </h3>
+
+              <p className="text-slate-400 mt-4">
+                Find approximate location and network
+                information using an IP address.
+              </p>
+
+              <div className="mt-6 rounded-lg bg-cyan-500 py-3 font-bold text-slate-950">
+                Check IP Address
+              </div>
+            </Link>
+
+            {/* History */}
+            <Link
+              href="/history"
+              className="rounded-2xl border border-slate-700 bg-slate-900 p-8 text-center hover:border-cyan-400 hover:bg-slate-800 transition"
+            >
+              <div className="text-5xl mb-5">📂</div>
+
+              <h3 className="text-2xl font-bold text-cyan-400">
+                History
+              </h3>
+
+              <p className="text-slate-400 mt-4">
+                View and manage your previously saved
+                message and URL checking history.
+              </p>
+
+              <div className="mt-6 rounded-lg bg-cyan-500 py-3 font-bold text-slate-950">
+                View History
               </div>
             </Link>
 
