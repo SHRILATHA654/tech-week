@@ -105,5 +105,5 @@ Implemented the login page as part of the application.
 
 ## Project Scope
 
-This is a frontend MVP developed using Next.js and React Context with demonstration logic. It does not use a backend or external API.
+This is a frontend MVP developed using Next.js and React Context with demonstration logic. 
 
