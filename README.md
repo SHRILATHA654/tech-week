@@ -105,5 +105,4 @@ Implemented the login page as part of the application.
 
 ## Project Scope
 
-This is a frontend MVP developed using Next.js and React Context with demonstration logic. 
-
+Full-stack AI-enabled Next.js application with Firebase Authentication (Email/Password and Google Sign-In), Firebase Realtime Database per-user CRUD, public IP checker REST API integration, and a Gemini + LangChain chatbot via a Next.js API route.
