@@ -1,22 +1,18 @@
 
 import "./globals.css";
 import { MessageProvider } from "../src/app/context/MessageContext";
-
-export const metadata = {
-  title: "CyberNova",
-  description: "Your protection against online scams",
-};
+import { AuthProvider } from "../src/app/context/AuthContext";
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <MessageProvider>
-          {children}
-        </MessageProvider>
+        <AuthProvider>
+          <MessageProvider>
+            {children}
+          </MessageProvider>
+        </AuthProvider>
       </body>
     </html>
   );
 }
-
-

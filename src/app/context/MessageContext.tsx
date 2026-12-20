@@ -5,8 +5,12 @@ import {
   createContext,
   useContext,
   useState,
+  useEffect,
   ReactNode,
 } from "react";
+
+import { saveHistory } from "../lib/historyService";
+import { useAuth } from "./AuthContext";
 
 interface MessageContextType {
   message: string;
@@ -26,7 +30,9 @@ export function MessageProvider({ children }: { children: ReactNode }) {
   const [result, setResult] = useState("");
   const [warnings, setWarnings] = useState<string[]>([]);
 
-  function checkMessage() {
+  const { user } = useAuth();
+
+  async function checkMessage() {
     if (!message.trim()) {
       setResult("Please enter a message first.");
       setWarnings([]);
@@ -74,15 +80,32 @@ export function MessageProvider({ children }: { children: ReactNode }) {
       detected.push("Shortened link detected");
     }
 
+    let finalResult = "";
+
     if (detected.length >= 3) {
-      setResult("Potentially Fraudulent");
+      finalResult = "Potentially Fraudulent";
     } else if (detected.length > 0) {
-      setResult("Suspicious");
+      finalResult = "Suspicious";
     } else {
-      setResult("No obvious warning signs found");
+      finalResult = "No obvious warning signs found";
     }
 
+    setResult(finalResult);
     setWarnings(detected);
+
+    // Save the checking result in Firebase
+    if (user) {
+      try {
+        await saveHistory(user.uid, {
+          type: "Message Check",
+          content: message,
+          result: finalResult,
+          warnings: detected,
+        });
+      } catch (error) {
+        console.error("Failed to save message history:", error);
+      }
+    }
   }
 
   function clearMessage() {
