@@ -1,4 +1,3 @@
-
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getDatabase } from "firebase/database";
@@ -13,11 +12,17 @@ const firebaseConfig = {
   databaseURL: process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL,
 };
 
-const app = getApps().length
-  ? getApp()
-  : initializeApp(firebaseConfig);
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 
 export const auth = getAuth(app);
-export const db = getDatabase(app);
+
+const databaseURL = process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL;
+export const db =
+  typeof window !== "undefined" ||
+  (databaseURL &&
+    databaseURL.startsWith("https://") &&
+    !databaseURL.includes(" "))
+    ? getDatabase(app, databaseURL || undefined)
+    : null;
 
 export default app;
